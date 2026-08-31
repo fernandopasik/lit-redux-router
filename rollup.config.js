@@ -1,4 +1,4 @@
-import { literalsHtmlCssMinifier } from '@literals/rollup-plugin-html-css-minifier';
+import minifyHTML from '@lit-labs/rollup-plugin-minify-html-literals';
 import html from '@rollup/plugin-html';
 import resolve from '@rollup/plugin-node-resolve';
 import terser from '@rollup/plugin-terser';
@@ -45,7 +45,7 @@ export default isServe
         sourcemap: true,
       },
       plugins: [
-        literalsHtmlCssMinifier(),
+        minifyHTML(),
         resolve(),
         terser({
           mangle: {
