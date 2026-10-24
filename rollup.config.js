@@ -44,14 +44,5 @@ export default isServe
         format: 'esm',
         sourcemap: true,
       },
-      plugins: [
-        minifyHTML(),
-        resolve(),
-        terser({
-          mangle: {
-            module: true,
-            properties: true,
-          },
-        }),
-      ],
+      plugins: [minifyHTML(), resolve(), terser({ mangle: { module: true } })],
     };
