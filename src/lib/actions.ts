@@ -1,11 +1,13 @@
 import type { UnknownAction } from 'redux';
 import { checkNavigation } from './service.ts';
 
-export enum ActionTypes {
-  ADD_ROUTE = 'ADD_ROUTE',
-  NAVIGATE = 'NAVIGATE',
-  SET_ACTIVE_ROUTE = 'SET_ACTIVE_ROUTE',
-}
+export const ActionTypes = {
+  ADD_ROUTE: 'ADD_ROUTE',
+  NAVIGATE: 'NAVIGATE',
+  SET_ACTIVE_ROUTE: 'SET_ACTIVE_ROUTE',
+} as const;
+
+export type ActionTypes = (typeof ActionTypes)[keyof typeof ActionTypes];
 
 export interface Actions extends UnknownAction {
   path: string;
