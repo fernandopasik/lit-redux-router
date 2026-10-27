@@ -35,7 +35,7 @@ export default defineConfig([
     rules: {
       'class-methods-use-this': 'off',
       'init-declarations': 'off',
-      'max-lines': ['error', { max: 133, skipBlankLines: true, skipComments: true }],
+      'max-lines': ['error', { max: 130, skipBlankLines: true, skipComments: true }],
       'max-lines-per-function': ['error', { max: 30, skipBlankLines: true, skipComments: true }],
       'max-statements': ['error', { max: 35 }],
       'no-magic-numbers': ['error', { ignore: [-1, 0, 1, 2] }],
