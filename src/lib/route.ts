@@ -1,5 +1,5 @@
+/* eslint-disable max-lines */
 import { html, LitElement, nothing, type TemplateResult } from 'lit';
-import { customElement, property, state } from 'lit/decorators.js';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 import { connect, installRouter } from 'pwa-helpers';
 import type { LazyStore } from 'pwa-helpers/lazy-reducer-enhancer.ts';
@@ -10,6 +10,16 @@ import { getRouteParams, isRouteActive, type State } from './selectors.ts';
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export let RouteClass: any;
 
+export interface LitRoute extends LitElement {
+  active: boolean;
+  component?: string;
+  path?: string | undefined;
+  resolve?: () => Promise<void>;
+  loading?: string;
+  scrollOpt?: ScrollIntoViewOptions | boolean;
+  scrollDisable: boolean;
+}
+
 // eslint-disable-next-line max-lines-per-function
 export default (store: LazyStore & Store): void => {
   //
@@ -19,36 +29,46 @@ export default (store: LazyStore & Store): void => {
    * @element lit-route
    * @demo ../demo/index.html
    */
-  @customElement('lit-route')
-  class Route extends connect(store)(LitElement) {
+  class Route extends connect(store)(LitElement) implements LitRoute {
+    public static override properties = {
+      active: { reflect: true, type: Boolean },
+      component: { type: String },
+      isResolving: { state: true },
+      loading: { type: String },
+      params: { state: true },
+      path: { type: String },
+      resolve: {},
+      scrollDisable: { type: Boolean },
+      scrollOpt: { type: Object },
+    };
+
     private static routerInstalled = false;
 
-    @property({ reflect: true, type: Boolean })
-    public active = false;
+    declare public active: boolean;
 
-    @property({ type: String })
-    public component?: string;
+    declare public component?: string;
 
-    @property({ type: String })
-    public path?: string | undefined;
+    declare public path?: string | undefined;
 
-    @property()
-    public resolve?: () => Promise<void>;
+    declare public resolve?: () => Promise<void>;
 
-    @property({ type: String })
-    public loading?: string;
+    declare public loading?: string;
 
-    @property({ type: Object })
-    public scrollOpt?: ScrollIntoViewOptions | boolean;
+    declare public scrollOpt?: ScrollIntoViewOptions | boolean;
 
-    @property({ type: Boolean })
-    public scrollDisable = false;
+    declare public scrollDisable: boolean;
 
-    @state()
-    protected params: Record<string, string> = {};
+    declare protected params: Record<string, string>;
 
-    @state()
-    protected isResolving = false;
+    declare protected isResolving: boolean;
+
+    public constructor() {
+      super();
+      this.active = false;
+      this.scrollDisable = false;
+      this.params = {};
+      this.isResolving = false;
+    }
 
     // eslint-disable-next-line @typescript-eslint/no-misused-promises
     public override async firstUpdated(): Promise<void> {
@@ -61,11 +81,11 @@ export default (store: LazyStore & Store): void => {
         Route.routerInstalled = true;
       }
 
-      let current: HTMLElement | Route | null = this.parentElement;
+      let current: HTMLElement | null = this.parentElement;
       let { path } = this;
 
       while (current) {
-        const closestLitRoute: Route | null = current.closest('lit-route');
+        const closestLitRoute: LitRoute | null = current.closest('lit-route');
 
         if (closestLitRoute) {
           path = `${closestLitRoute.path ?? ''}${path ?? ''}`;
@@ -165,10 +185,15 @@ export default (store: LazyStore & Store): void => {
     }
   }
 
+  window.customElements.define('lit-route', Route);
+
   RouteClass = Route;
 };
 
 declare global {
+  interface HTMLElementTagNameMap {
+    'lit-route': LitRoute;
+  }
   interface Window {
     decodeURIComponent: (encodedURIComponent: string) => string;
   }

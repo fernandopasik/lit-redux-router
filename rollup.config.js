@@ -36,7 +36,7 @@ export default isServe
       ],
     }
   : {
-      external: ['lit', 'lit/decorators.js', 'lit/directives/unsafe-html.js', 'pwa-helpers'],
+      external: ['lit', 'lit/directives/unsafe-html.js', 'pwa-helpers'],
       input: 'lit-redux-router.js',
       onwarn,
       output: {

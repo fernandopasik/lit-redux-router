@@ -1,6 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-deprecated, max-classes-per-file */
 import { beforeAll, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { customElement } from 'lit/decorators.js';
 import * as pwaHelpers from 'pwa-helpers';
 import type { LazyStore } from 'pwa-helpers/lazy-reducer-enhancer.ts';
 import type { Store } from 'redux';
@@ -25,12 +24,6 @@ jest.mock('lit', () => ({
   ),
 }));
 
-jest.mock('lit/decorators.js', () => ({
-  customElement: jest.fn(),
-  property: jest.fn(),
-  state: jest.fn(),
-}));
-
 jest.mock('lit/directives/unsafe-html.js', () => ({
   unsafeHTML: jest.fn((html) => html),
 }));
@@ -48,10 +41,11 @@ jest.mock('./selectors', () => ({
 const mockStore = configureStore([]);
 
 describe('route element', () => {
+  const customElementsDefine = jest.fn<typeof window.customElements.define>();
   const customElementsGet = jest.fn<typeof window.customElements.get>();
 
   beforeAll(() => {
-    window.customElements.define = jest.fn();
+    window.customElements.define = customElementsDefine;
     window.customElements.get = customElementsGet;
     window.scrollTo = jest.fn();
     window.decodeURIComponent = decodeURIComponent;
@@ -65,7 +59,7 @@ describe('route element', () => {
   it('defines the custom element', () => {
     connectRouter(mockStore({}) as unknown as TestStore);
 
-    expect(customElement).toHaveBeenCalledWith('lit-route');
+    expect(customElementsDefine).toHaveBeenCalledWith('lit-route', Route);
   });
 
   describe('first updated', () => {
