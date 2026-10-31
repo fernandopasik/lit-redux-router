@@ -1,15 +1,23 @@
 /* eslint-disable @typescript-eslint/unbound-method */
 import { html, LitElement, type TemplateResult } from 'lit';
-import { property } from 'lit/decorators.js';
 import { navigate } from '../src/lit-redux-router.ts';
 import store from './store.ts';
 
 class MyContact extends LitElement {
-  @property({ type: String })
-  protected name = '';
+  public static override properties = {
+    email: { type: String },
+    name: { type: String },
+  };
 
-  @property({ type: String })
-  protected email = '';
+  declare protected name: string;
+
+  declare protected email: string;
+
+  public constructor() {
+    super();
+    this.name = '';
+    this.email = '';
+  }
 
   public save(prop: 'email' | 'name'): (event: InputEvent) => void {
     return (event: InputEvent): void => {
