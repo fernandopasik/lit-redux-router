@@ -5,14 +5,15 @@ import { createNodeResolver, flatConfigs as importConfigs } from 'eslint-plugin-
 import { configs as lit } from 'eslint-plugin-lit';
 import { configs as wc } from 'eslint-plugin-wc';
 import { configs as ymlConfigs } from 'eslint-plugin-yml';
-import { defineConfig } from 'eslint/config';
+import { defineConfig, includeIgnoreFile } from 'eslint/config';
 import globals from 'globals';
+import { fileURLToPath } from 'node:url';
 import { configs as tsConfigs } from 'typescript-eslint';
 
+const gitignorePath = fileURLToPath(new URL('.gitignore', import.meta.url));
+
 export default defineConfig([
-  {
-    ignores: ['coverage/', 'docs/', 'demo/dist/', 'lib/', 'lit-redux-router.*'],
-  },
+  includeIgnoreFile(gitignorePath, { gitignoreResolution: true }),
   eslint.configs.all,
   tsConfigs.strictTypeChecked,
   tsConfigs.stylisticTypeChecked,
