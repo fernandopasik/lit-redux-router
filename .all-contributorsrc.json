@@ -1,62 +1,62 @@
 {
-  "projectName": "lit-redux-router",
-  "projectOwner": "fernandopasik",
-  "repoType": "github",
-  "repoHost": "https://github.com",
-  "files": ["README.md"],
-  "imageSize": 100,
   "commit": true,
   "commitConvention": "angular",
   "contributors": [
     {
+      "avatar_url": "https://avatars1.githubusercontent.com/u/1301335?v=4",
+      "contributions": ["bug", "code", "doc", "ideas"],
       "login": "fernandopasik",
       "name": "Fernando Pasik",
-      "avatar_url": "https://avatars1.githubusercontent.com/u/1301335?v=4",
-      "profile": "https://fernandopasik.com",
-      "contributions": ["bug", "code", "doc", "ideas"]
+      "profile": "https://fernandopasik.com"
     },
     {
+      "avatar_url": "https://avatars3.githubusercontent.com/u/1429612?v=4",
+      "contributions": ["bug", "code", "doc", "ideas"],
       "login": "hutchgrant",
       "name": "Grant Hutchinson",
-      "avatar_url": "https://avatars3.githubusercontent.com/u/1429612?v=4",
-      "profile": "https://github.com/hutchgrant",
-      "contributions": ["bug", "code", "doc", "ideas"]
+      "profile": "https://github.com/hutchgrant"
     },
     {
+      "avatar_url": "https://avatars0.githubusercontent.com/u/7674171?v=4",
+      "contributions": ["bug", "code"],
       "login": "anoblet",
       "name": "Andrew Noblet",
-      "avatar_url": "https://avatars0.githubusercontent.com/u/7674171?v=4",
-      "profile": "https://github.com/anoblet",
-      "contributions": ["bug", "code"]
+      "profile": "https://github.com/anoblet"
     },
     {
+      "avatar_url": "https://avatars3.githubusercontent.com/u/12245732?v=4",
+      "contributions": ["doc"],
       "login": "zainafzal08",
       "name": "Zain Afzal",
-      "avatar_url": "https://avatars3.githubusercontent.com/u/12245732?v=4",
-      "profile": "http://www.zainafzal.com",
-      "contributions": ["doc"]
+      "profile": "http://www.zainafzal.com"
     },
     {
+      "avatar_url": "https://avatars2.githubusercontent.com/u/689270?v=4",
+      "contributions": ["bug", "code"],
       "login": "Waxolunist",
       "name": "Christian Sterzl",
-      "avatar_url": "https://avatars2.githubusercontent.com/u/689270?v=4",
-      "profile": "http://christian.sterzl.info",
-      "contributions": ["bug", "code"]
+      "profile": "http://christian.sterzl.info"
     },
     {
+      "avatar_url": "https://avatars.githubusercontent.com/u/473155?v=4",
+      "contributions": ["bug", "code"],
       "login": "bnf",
       "name": "Benjamin Franzke",
-      "avatar_url": "https://avatars.githubusercontent.com/u/473155?v=4",
-      "profile": "https://bnf.dev",
-      "contributions": ["bug", "code"]
+      "profile": "https://bnf.dev"
     },
     {
+      "avatar_url": "https://avatars.githubusercontent.com/u/5079228?v=4",
+      "contributions": ["bug", "code"],
       "login": "ramykl",
       "name": "Ramy",
-      "avatar_url": "https://avatars.githubusercontent.com/u/5079228?v=4",
-      "profile": "https://github.com/ramykl",
-      "contributions": ["bug", "code"]
+      "profile": "https://github.com/ramykl"
     }
   ],
-  "contributorsPerLine": 7
+  "contributorsPerLine": 7,
+  "files": ["README.md"],
+  "imageSize": 100,
+  "projectName": "lit-redux-router",
+  "projectOwner": "fernandopasik",
+  "repoHost": "https://github.com",
+  "repoType": "github"
 }
