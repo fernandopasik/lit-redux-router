@@ -1,15 +1,11 @@
 {
-  "version": "experimental",
   "tags": [
     {
-      "name": "lit-route",
-      "path": "./src/lib/route.ts",
-      "description": "Element that renders its content or a component\nwhen browser route matches",
       "attributes": [
         {
+          "default": "false",
           "name": "active",
-          "type": "boolean",
-          "default": "false"
+          "type": "boolean"
         },
         {
           "name": "component",
@@ -32,50 +28,54 @@
           "type": "boolean | ScrollIntoViewOptions | undefined"
         },
         {
+          "default": "false",
           "name": "scrollDisable",
-          "type": "boolean",
-          "default": "false"
+          "type": "boolean"
         }
       ],
+      "description": "Element that renders its content or a component\nwhen browser route matches",
+      "name": "lit-route",
+      "path": "./src/lib/route.ts",
       "properties": [
         {
-          "name": "active",
           "attribute": "active",
-          "type": "boolean",
-          "default": "false"
+          "default": "false",
+          "name": "active",
+          "type": "boolean"
         },
         {
-          "name": "component",
           "attribute": "component",
+          "name": "component",
           "type": "string | undefined"
         },
         {
-          "name": "path",
           "attribute": "path",
+          "name": "path",
           "type": "string | undefined"
         },
         {
-          "name": "resolve",
           "attribute": "resolve",
+          "name": "resolve",
           "type": "(() => Promise<void>) | undefined"
         },
         {
-          "name": "loading",
           "attribute": "loading",
+          "name": "loading",
           "type": "string | undefined"
         },
         {
-          "name": "scrollOpt",
           "attribute": "scrollOpt",
+          "name": "scrollOpt",
           "type": "boolean | ScrollIntoViewOptions | undefined"
         },
         {
-          "name": "scrollDisable",
           "attribute": "scrollDisable",
-          "type": "boolean",
-          "default": "false"
+          "default": "false",
+          "name": "scrollDisable",
+          "type": "boolean"
         }
       ]
     }
-  ]
+  ],
+  "version": "experimental"
 }
