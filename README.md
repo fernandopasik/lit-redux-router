@@ -14,9 +14,11 @@
 
 <!-- BADGES - END -->
 
-Declarative way of routing for [lit](https://github.com/lit/lit) powered by [pwa-helpers](https://github.com/Polymer/pwa-helpers) and [redux](https://redux.js.org/).
+Declarative way of routing for [lit](https://github.com/lit/lit) powered by
+[pwa-helpers](https://github.com/Polymer/pwa-helpers) and [redux](https://redux.js.org/).
 
-A minimal router solution (~1.7 kb Gzipped) that consist in using `lit-route` elements and **connecting** them to the store.
+A minimal router solution (~1.7 kb Gzipped) that consist in using `lit-route` elements and
+**connecting** them to the store.
 
 The routing approach is based on the [PWA Starter Kit](https://github.com/polymer/pwa-starter-kit).
 
@@ -30,7 +32,8 @@ npm i lit-redux-router lit pwa-helpers redux
 
 ## Usage
 
-Firstly ensure that the redux store has been created with the `lazyReducerEnhancer`, which allows for reducers to be installed lazily after initial store setup.
+Firstly ensure that the redux store has been created with the `lazyReducerEnhancer`, which allows
+for reducers to be installed lazily after initial store setup.
 
 ```js
 import { createStore, compose, combineReducers } from 'redux';
@@ -50,7 +53,8 @@ import store from './store.js';
 connectRouter(store);
 ```
 
-`lit-route` component can render the components when the **path attribute** matches. The corresponding active `lit-route` element will reflect the **active attribute**.
+`lit-route` component can render the components when the **path attribute** matches. The
+corresponding active `lit-route` element will reflect the **active attribute**.
 
 ```js
 class MyApp extends LitElement {
@@ -66,7 +70,8 @@ class MyApp extends LitElement {
 customElements.define('my-app', MyApp);
 ```
 
-Ideally all content would be in a component and can be passed to `lit-route` through a **component attribute**.
+Ideally all content would be in a component and can be passed to `lit-route` through a **component
+attribute**.
 
 ```js
 class AppHome extends LitElement {
@@ -140,7 +145,8 @@ class MyApp extends LitElement {
 customElements.define('my-app', MyApp);
 ```
 
-To trigger navigation without using a link element, the action `navigate` can be imported and triggered with the wanted path
+To trigger navigation without using a link element, the action `navigate` can be imported and
+triggered with the wanted path
 
 ```js
 import { navigate } from 'lit-redux-router';
@@ -162,7 +168,8 @@ class MyApp extends LitElement {
 customElements.define('my-app', MyApp);
 ```
 
-To lazy load a component on route change and optionally show a loading component while waiting for the import to resolve
+To lazy load a component on route change and optionally show a loading component while waiting for
+the import to resolve
 
 ```js
 import { navigate } from 'lit-redux-router';
@@ -207,7 +214,9 @@ The window will scroll to top by default, to disable add the attribute `scrollDi
 <lit-route path="/whatever" component="my-whatever" scrollDisable></lit-route>
 ```
 
-To scroll to the route element on load, you can set the [scrollIntoViewOptions](https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollIntoView#Example) object in the attribute `.scrollOpt`
+To scroll to the route element on load, you can set the
+[scrollIntoViewOptions](https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollIntoView#Example)
+object in the attribute `.scrollOpt`
 
 ```html
 <lit-route
@@ -217,7 +226,8 @@ To scroll to the route element on load, you can set the [scrollIntoViewOptions](
 ></lit-route>
 ```
 
-Check a more comprehensive example in https://github.com/fernandopasik/lit-redux-router/blob/main/demo/
+Check a more comprehensive example in
+https://github.com/fernandopasik/lit-redux-router/blob/main/demo/
 
 ## Development
 
@@ -248,9 +258,12 @@ npm run size
 
 ## Built with
 
-- [regexparam](https://github.com/lukeed/regexparam) - A tiny utility that converts route patterns into RegExp
-- [lit](https://github.com/lit/lit) - Lit is a simple library for building fast, lightweight web components
-- [pwa-helpers](https://github.com/Polymer/pwa-helpers) - Small helper methods or mixins to help you build web apps
+- [regexparam](https://github.com/lukeed/regexparam) - A tiny utility that converts route patterns
+  into RegExp
+- [lit](https://github.com/lit/lit) - Lit is a simple library for building fast, lightweight web
+  components
+- [pwa-helpers](https://github.com/Polymer/pwa-helpers) - Small helper methods or mixins to help you
+  build web apps
 - [Redux](https://redux.js.org/) - Predictable state container for JavaScript apps
 
 ## Contributors ✨
@@ -277,7 +290,8 @@ Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/d
 
 <!-- ALL-CONTRIBUTORS-LIST:END -->
 
-This project follows the [all-contributors](https://github.com/all-contributors/all-contributors) specification. Contributions of any kind welcome!
+This project follows the [all-contributors](https://github.com/all-contributors/all-contributors)
+specification. Contributions of any kind welcome!
 
 ## License
 
