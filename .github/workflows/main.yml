@@ -79,9 +79,14 @@ jobs:
       - name: Setup Node
         uses: fernandopasik/actions/setup-node@main
       - name: Unit Tests
-        run: npm run test:coverage -- --ci --reporters=default --reporters=jest-junit
-        env:
-          JEST_JUNIT_OUTPUT_FILE: 'reports/unit-test-results.xml'
+        run: npm run test:coverage
+      - name: Report Test Results
+        uses: dorny/test-reporter@v3
+        if: always()
+        with:
+          name: Unit Tests Results
+          path: coverage/unit-test-results.xml
+          reporter: java-junit
       - name: Upload Report to Codecov
         uses: codecov/codecov-action@v7
         if: always()
@@ -89,12 +94,6 @@ jobs:
           disable_search: true
           files: coverage/lcov.info
           token: ${{ secrets.CODECOV_TOKEN }}
-      - name: Upload Report
-        uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: unit-test-results
-          path: reports/unit-test-results.xml
 
   build:
     name: Build
