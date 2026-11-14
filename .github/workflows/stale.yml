@@ -1,0 +1,21 @@
+---
+name: Stale
+
+on:
+  schedule:
+    - cron: 30 1 * * 0
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  stale:
+    name: Mark and close stale issues and pull requests
+    runs-on: ubuntu-slim
+    permissions:
+      issues: write
+      pull-requests: write
+    steps:
+      - name: Stale
+        uses: fernandopasik/actions/stale@main
