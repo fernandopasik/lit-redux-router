@@ -2,19 +2,17 @@
   "extends": "@tsconfig/strictest/tsconfig.json",
   "compilerOptions": {
     "allowImportingTsExtensions": true,
-    "declaration": true,
-    "declarationMap": true,
-    "inlineSources": true,
-    "lib": ["dom", "dom.iterable", "es2023"],
+    "erasableSyntaxOnly": true,
+    "lib": ["dom", "dom.iterable", "es2022"],
     "module": "ESNext",
     "moduleResolution": "bundler",
     "noEmit": true,
     "plugins": [{ "name": "ts-lit-plugin", "strict": true }],
     "resolveJsonModule": true,
-    "sourceMap": true,
     "target": "es2022",
-    "types": ["node"]
+    "types": ["node"],
+    "verbatimModuleSyntax": true
   },
-  "exclude": ["*.config.js", "coverage", "lib", "lit-redux-router.*"],
-  "include": [".**/**/*", "**/*"]
+  "exclude": ["coverage", "lib", "lit-redux-router.*"],
+  "include": ["**/*"]
 }
