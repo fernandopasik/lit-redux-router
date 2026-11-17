@@ -112,6 +112,7 @@
     "web-component-analyzer": "^2.0.0"
   },
   "overrides": {
+    "css-select": "7.0.0",
     "css-what": "8.1.0",
     "glob": "15.0.10",
     "glob-parent": "6.0.2",
