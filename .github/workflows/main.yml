@@ -81,7 +81,7 @@ jobs:
       - name: Unit Tests
         run: npm run test:coverage -- --ci --reporters=default --reporters=jest-junit
         env:
-          JEST_JUNIT_OUTPUT_FILE: 'reports/unit-test-results.xml'
+          JEST_JUNIT_OUTPUT_FILE: 'coverage/unit-test-results.xml'
       - name: Report Test Results
         uses: dorny/test-reporter@v3
         if: always()
