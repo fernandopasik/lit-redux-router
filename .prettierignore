@@ -1,5 +1,6 @@
 .husky/_
-/LICENSE
 /coverage
+
+# build and temp folders
 /lib
 /lit-redux-router.*
