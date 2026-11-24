@@ -74,14 +74,14 @@ export default (store: LazyStore & Store): void => {
     public override async firstUpdated(): Promise<void> {
       await this.updateComplete;
       if (!Route.routerInstalled) {
-        installRouter(({ pathname, search, hash }: Location): void => {
+        installRouter(({ pathname, search, hash }): void => {
           const path = pathname + search + hash;
           store.dispatch(setActiveRoute(path));
         });
         Route.routerInstalled = true;
       }
 
-      let current: HTMLElement | null = this.parentElement;
+      let current = this.parentElement;
       let { path } = this;
 
       while (current) {
@@ -157,7 +157,7 @@ export default (store: LazyStore & Store): void => {
 
       if (attributesObject) {
         attributes = Object.keys(attributesObject)
-          .map((param: string): string => ` ${param}="${this.params[param] ?? ''}"`)
+          .map((param): string => ` ${param}="${this.params[param] ?? ''}"`)
           .join('');
       }
 

@@ -19,7 +19,7 @@ jest.mock('lit', () => ({
   html: jest.fn((strings: string[], ...values: unknown[]) =>
     strings
       // eslint-disable-next-line @typescript-eslint/no-base-to-string
-      .map((string: string, index: number) => `${string}${String(values[index] ?? '')}`)
+      .map((string, index) => `${string}${String(values[index] ?? '')}`)
       .join(''),
   ),
 }));
